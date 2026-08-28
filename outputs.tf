@@ -32,3 +32,8 @@ output "storage_account_id" {
   description = "Storage account ID."
   value       = azurerm_storage_account.lab.id
 }
+
+output "storage_account_primary_connection_string" {
+  description = "Storage account primary connection string."
+  value       = azurerm_storage_account.lab.primary_connection_string
+}

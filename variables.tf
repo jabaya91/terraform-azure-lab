@@ -32,6 +32,7 @@ variable "vnet_address_space" {
   description = "Address spaces for the virtual network."
   type        = list(string)
   default     = ["10.10.0.0/16"]
+  TOD         = {}
 
   validation {
     condition     = length(var.vnet_address_space) > 0 && alltrue([for cidr in var.vnet_address_space : can(cidrnetmask(cidr))])
