@@ -36,4 +36,5 @@ output "storage_account_id" {
 output "storage_account_primary_connection_string" {
   description = "Storage account primary connection string."
   value       = azurerm_storage_account.lab.primary_connection_string
+  sensitive   = true
 }

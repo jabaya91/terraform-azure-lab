@@ -1,3 +1,9 @@
+variable "subscription_id" {
+  description = "Azure subscription ID. Leave null to use the ARM_SUBSCRIPTION_ID environment variable."
+  type        = string
+  default     = null
+}
+
 variable "location" {
   description = "Azure region for all resources."
   type        = string
@@ -77,3 +83,5 @@ variable "tags" {
     managed_by  = "terraform"
   }
 }
+
+
