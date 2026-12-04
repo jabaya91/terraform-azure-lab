@@ -1,5 +1,9 @@
 locals {
   storage_account_name = "${var.storage_account_prefix}${random_string.suffix.result}"
+
+  # Azure rejects "*" inside the plural *_address_prefixes lists, so a wildcard
+  # source goes in the single-value source_address_prefix instead.
+  https_source_is_any = contains(var.https_allowed_source_prefixes, "*")
 }
 
 resource "azurerm_resource_group" "lab" {
@@ -30,15 +34,16 @@ resource "azurerm_network_security_group" "lab" {
   tags                = var.tags
 
   security_rule {
-    name                         = "AllowHTTPS"
-    priority                     = 100
-    direction                    = "Inbound"
-    access                       = "Allow"
-    protocol                     = "Tcp"
-    source_port_range            = "*"
-    destination_port_range       = "443"
-    source_address_prefixes      = var.https_allowed_source_prefixes
-    destination_address_prefixes = ["*"]
+    name                       = "AllowHTTPS"
+    priority                   = 100
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "443"
+    source_address_prefix      = local.https_source_is_any ? "*" : null
+    source_address_prefixes    = local.https_source_is_any ? null : var.https_allowed_source_prefixes
+    destination_address_prefix = "*"
   }
 }
 
